@@ -40,8 +40,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/alessio1999xx-debug/pthguard-lite"
-Repository = "https://github.com/alessio1999xx-debug/pthguard-lite"
+Homepage = "https://github.com/pyforge-dev/pthguard-lite"
+Repository = "https://github.com/pyforge-dev/pthguard-lite"
 "Pro version" = "https://py-forge.com/products/pthguard-python-backdoor-scanner?utm_source=pypi&utm_medium=project_page&utm_campaign=pthguard-lite"
 
 [project.scripts]
