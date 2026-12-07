@@ -8,7 +8,36 @@ Python runs every line that starts with `import` in a .pth file inside site-pack
 - Safe to invoke as `python -I -S` so your own site customizations stay off.
 - Plain text report; exit code `1` when a HIGH or CRITICAL finding appears.
 
-Need RECORD hash checks, a known-bad package list, or a JSON report? That is the full [PthGuard](https://py-forge.com/products/pthguard-python-backdoor-scanner?utm_source=github&utm_medium=readme&utm_campaign=pthguard-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=pthguard-lite) ($99, one payment).
+Need RECORD hash checks, a known-bad package list, or a JSON report? That is the full [PthGuard](https://py-forge.com/products/pthguard-python-backdoor-scanner?utm_source=github&utm_medium=readme&utm_campaign=pthguard-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=pthguard-lite) ($99, one payment).
+
+## Demo
+
+![Real terminal output of pthguard-lite — malicious .pth sample, recorded 7 Dec 2026 (Europe/Rome), exit code 0.](docs/demo-output.svg)
+
+Recorded 7 Dec 2026 (Europe/Rome) on this box; real command and output, no simulated results.
+
+```console
+$ python3 pthguard_lite.py site-packages
+================================================================================
+                      PTHGUARD-LITE SCAN REPORT                                
+================================================================================
+Target                 : site-packages
+.pth Files Inspected   : 1
+Customize Hooks Found  : 0
+Findings               : 1
+Critical/High Threats  : 0
+--------------------------------------------------------------------------------
+Findings (1 total):
+
+1. [MEDIUM]  Category : EXECUTABLE_PTH_LINE
+   Path      : site-packages/evil.pth
+   Details   : Line 1 runs code at every Python startup (unrecognised hook, review it)
+               line_number: 1
+               line_sample: import os, base64
+================================================================================
+```
+
+Exit code `0`.
 
 ## Install
 
@@ -88,7 +117,7 @@ Minimal GitHub Actions step (fails the job when HIGH/CRITICAL findings appear):
 | `EXECUTABLE_PTH_LINE` | An `import …` line runs at startup but is not a known-benign hook — review it |
 | `SUSPICIOUS_CUSTOMIZE_HOOK` | `sitecustomize.py` / `usercustomize.py` looks like credential harvest, decode, subprocess or sockets |
 
-## pthguard-lite vs PthGuard
+## Lite vs Pro
 
 pthguard-lite checks **one** path for risky startup hooks and prints a text report. It does not verify package integrity or scan a whole fleet.
 
@@ -101,7 +130,7 @@ pthguard-lite checks **one** path for risky startup hooks and prints a text repo
 | Output | Plain text | Text or JSON (`--format`) |
 | `--strict` CI exit and a quarantine script you review before running | No | Yes (`--strict`, `--quarantine-script`) |
 
-One-time payment, yours to keep. No subscription. Full tool: [PthGuard](https://py-forge.com/products/pthguard-python-backdoor-scanner?utm_source=github&utm_medium=readme&utm_campaign=pthguard-lite). Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=pthguard-lite) ($99, one payment).
+One-time payment, yours to keep. No subscription. Full tool: [PthGuard](https://py-forge.com/products/pthguard-python-backdoor-scanner?utm_source=github&utm_medium=readme&utm_campaign=pthguard-lite). Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=pthguard-lite) ($99, one payment).
 
 ## Tests
 
